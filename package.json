@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "vite preview --port 4173",
     "check": "bash C:/Users/1999/ai/bin/check.sh http://localhost:4173"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.1",
     "vite": "^6.3.5"
   },
   "dependencies": {
