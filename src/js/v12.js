@@ -124,16 +124,5 @@ $('[data-y120d]').textContent = Math.max(0, Math.ceil((Date.parse('2027-04-05T00
 if (!CALM) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { gsap.to(x.target, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
   $$('.sec-h, .strip, .pgrid, .tile, .nw, .af__head').forEach(el => { gsap.set(el, { opacity: 0, y: 30 }); io.observe(el); }); }
 
-/* ===== нижняя панель покупки (телефон) ===== */
-const dock = $('[data-dock]');
-let dockE = next[0];
-const fillDock = e => { dockE = e; const d = new Date(e.date); $('[data-dimg]').src = picS(e.img); $('[data-dt]').textContent = e.title; $('[data-dd]').textContent = `${d.getDate()} ${M[d.getMonth()]}, ${time(d)} · от ${e.price} ₽`; $('[data-dbuy]').dataset.buy = e.id; };
-fillDock(next[0]);
-const vis = { hero: true, af: false, ft: false };
-const upDock = () => { const on = !vis.hero && !vis.ft; dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', !on); };
-new IntersectionObserver(([x]) => { vis.hero = x.isIntersecting; upDock(); }, { threshold: .15 }).observe(heroS);
-new IntersectionObserver(([x]) => { vis.ft = x.isIntersecting; upDock(); }).observe($('.ft'));
-
-/* покупка: общий модуль (переход фото → лист), панель снизу показывает выбранный спектакль */
-initBuy({ onPick: fillDock });
-document.addEventListener('sheet', e => { if (e.detail) dock.classList.remove('on'); else upDock(); });
+/* Покупка доступна в афише и на первом экране; всплывающая нижняя панель не используется. */
+initBuy();

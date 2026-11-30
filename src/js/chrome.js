@@ -79,7 +79,8 @@ export function initChrome({ overHero = false } = {}) {
   const onScroll = () => {
     const y = scrollY;
     if (!header.classList.contains('fixed-solid')) header.classList.toggle('solid', y > 40 || BVI);
-    header.classList.toggle('up', y > innerHeight && y > lastY + 4 && !$('.sheet.open'));
+    const hideAfter = matchMedia('(max-width:600px)').matches ? 80 : innerHeight;
+    header.classList.toggle('up', y > hideAfter && y > lastY + 4 && !$('.sheet.open'));
     if (y < lastY - 4) header.classList.remove('up');
     lastY = y;
   };
