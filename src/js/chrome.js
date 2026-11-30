@@ -133,7 +133,8 @@ export function intro() {
   try { sessionStorage.setItem('kt-intro', '1'); } catch {}
   const cut = 350, sx = 846 / 1280, sy = 268 / 404, tx = 394 - 39 * sx, ty = 79;
   const box = document.createElement('div'); box.className = 'intro2'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<svg viewBox="0 0 ${FACADE.w} ${FACADE.h}" role="img" aria-label="Канский драматический театр">
+  // У исходного PNG несимметричные прозрачные поля: обрезаем их, чтобы центрировался рисунок, а не холст.
+  box.innerHTML = `<svg viewBox="380 60 880 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Канский драматический театр">
     <defs>
       <clipPath id="intro-building"><rect x="0" y="0" width="${FACADE.w}" height="${cut}"/></clipPath>
       <clipPath id="intro-title"><rect x="0" y="${cut}" width="${FACADE.w}" height="${FACADE.h - cut}"/></clipPath>
