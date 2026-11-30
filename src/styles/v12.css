@@ -501,7 +501,11 @@ html.bvi-wb body,html.bvi-wb .card,html.bvi-wb .tile,html.bvi-wb .ft,html.bvi-wb
 
 @media(max-width:600px){.hd__ib{display:grid;width:40px;height:40px}.hd__r{gap:6px}.hd__buy{padding:0 16px}}
 
-.hero.hero--featured .hero__t{font-size:clamp(2.75rem,6.4vw,5.6rem)}
+.hero.hero--featured .hero__t{font-size:clamp(2.75rem,6.4vw,5.6rem);text-shadow:0 3px 24px rgba(0,0,0,.75)}
+.hero.hero--featured .hero__k{color:#d8f2df;text-shadow:0 2px 14px #000}
+@media(max-width:700px) and (orientation:portrait){
+  .hero--featured .hero__media::after{height:64%;background:linear-gradient(0deg,#0b0c0a 0%,rgba(11,12,10,.94) 28%,rgba(11,12,10,.45) 60%,rgba(11,12,10,0) 100%)}
+}
 /* Телефон: шапка уступает место контенту, а заголовок не закрывает фото. */
 @media(max-width:600px){
   .hd{transition:transform .24s var(--ease),background .25s,box-shadow .25s}
