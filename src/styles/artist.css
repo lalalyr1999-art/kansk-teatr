@@ -37,7 +37,7 @@
 
 @media (max-width:860px){
   .ar{grid-template-columns:1fr;padding-top:84px;gap:22px}
-  .ar__ph{position:relative;top:0;aspect-ratio:1/1;margin:0 calc(var(--g) * -1);border-radius:0}
+  .ar__ph{position:relative;top:0;aspect-ratio:3/4;margin:0 calc(var(--g) * -1);border-radius:0}
   .ar__back{margin-bottom:16px}
   .ar-next__row{grid-template-columns:1fr;gap:10px}.arx{min-height:150px}
   .ar-tr__faces a{width:46px;height:46px;margin-left:-8px}

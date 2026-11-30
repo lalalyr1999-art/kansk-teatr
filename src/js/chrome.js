@@ -21,7 +21,7 @@ const HEADER = () => `
 </div>
 <header class="hd" data-hd>
   <a class="hd__logo" href="/" aria-label="Канский драматический театр — на главную"><img src="/img/logo-cream-s.png" alt="" width="150" height="57"></a>
-  <nav class="hd__nav" aria-label="Основное меню"><a href="${L('/#afisha')}">Афиша</a><a href="/spektakli.html">Спектакли</a><a href="${L('/#lyudi')}">Люди театра</a><a href="/teatr.html">О театре</a><a href="/zritelyam.html">Зрителям</a><a href="#kontakty">Контакты</a></nav>
+  <nav class="hd__nav" aria-label="Основное меню"><a href="${L('/#afisha')}">Афиша</a><a href="/spektakli.html">Спектакли</a><a href="${L('/#lyudi')}">Люди театра</a><a href="/teatr.html">О театре</a><a href="/zritelyam.html">Зрителям</a><a href="/molodezh.html">Работа с молодёжью</a><a href="#kontakty">Контакты</a></nav>
   <div class="hd__r">
     <button class="hd__ib" type="button" data-bvi-toggle aria-label="Версия для слабовидящих"><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7s4-6 10-6 10 6 10 6-4 6-10 6S1 7 1 7z"/><circle cx="11" cy="7" r="2.6"/></svg></button>
     <a class="hd__buy" href="${L('/#afisha')}">Билеты</a>
@@ -32,7 +32,7 @@ const HEADER = () => `
   <div class="sheet__bg" data-close></div>
   <div class="sheet__p" role="dialog" aria-modal="true" aria-label="Меню">
     <button class="x" type="button" data-close aria-label="Закрыть"></button>
-    <nav class="mn"><a href="${L('/#afisha')}" data-close>Афиша и билеты</a><a href="/spektakli.html">Спектакли</a><a href="${L('/#lyudi')}" data-close>Люди театра</a><a href="/teatr.html">О театре · 120 лет</a><a href="/zritelyam.html">Зрителям</a><a href="${L('/#esche')}" data-close>Подарить сертификат</a><a href="#kontakty" data-close>Контакты</a></nav>
+    <nav class="mn"><a href="${L('/#afisha')}" data-close>Афиша и билеты</a><a href="/spektakli.html">Спектакли</a><a href="${L('/#lyudi')}" data-close>Люди театра</a><a href="/teatr.html">О театре · 120 лет</a><a href="/zritelyam.html">Зрителям</a><a href="/molodezh.html">Работа с молодёжью</a><a href="${L('/#esche')}" data-close>Подарить сертификат</a><a href="#kontakty" data-close>Контакты</a></nav>
     <p class="mn__gov"><a href="/zritelyam.html#svo">Минкультуры России: бесплатное посещение спектаклей участниками СВО и их семьями →</a></p>
     <a class="btn btn--buy" href="tel:+73916122774">Касса: 8 (39161) 2-27-74</a>
   </div>
@@ -50,6 +50,7 @@ const FOOTER = () => `
   <div class="ft__links">
     <nav aria-label="Зрителям"><a href="/zritelyam.html#buy">Как купить билет</a><a href="/zritelyam.html#return">Возврат билетов</a><a href="/zritelyam.html#rules">Правила посещения</a><a href="/zritelyam.html#access">Доступная среда</a><a href="/zritelyam.html#age">Возрастная маркировка</a></nav>
     <nav aria-label="Сведения об организации"><a href="/zritelyam.html#org">Сведения об организации</a><a href="/zritelyam.html#docs">Документы и отчёты</a><a href="/zritelyam.html#docs">Независимая оценка качества</a><a href="/zritelyam.html#docs">Противодействие коррупции</a><a href="/zritelyam.html#docs">Вакансии</a></nav>
+    <nav aria-label="Работа с молодёжью"><a href="/molodezh.html">Работа с молодёжью</a><a href="/molodezh.html#studio">Театральная студия</a><a href="/molodezh.html#volunteer">Волонтёрская служба</a></nav>
     <nav aria-label="Государственные сервисы"><a href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Решаем вместе · Госуслуги</a><a href="https://www.gosuslugi.ru/culture" target="_blank" rel="noopener">Пушкинская карта</a><a href="https://www.culture.ru/" target="_blank" rel="noopener">Культура.РФ</a><a href="https://bus.gov.ru/" target="_blank" rel="noopener">bus.gov.ru</a></nav>
   </div>
   <div class="ft__b">
@@ -65,11 +66,8 @@ export function initChrome({ overHero = false } = {}) {
   const ft = $('[data-chrome-ft]'); if (ft) ft.outerHTML = FOOTER();
   const hd = $('[data-hd]');
   if (!overHero) hd.classList.add('solid', 'fixed-solid');
-  let lastY = 0;
   const onScroll = () => {
-    const y = scrollY; if (!hd.classList.contains('fixed-solid')) hd.classList.toggle('solid', y > 40 || BVI);
-    hd.classList.toggle('up', y > innerHeight && y > lastY + 4 && !$('.sheet.open')); if (y < lastY - 4) hd.classList.remove('up');
-    lastY = y;
+    if (!hd.classList.contains('fixed-solid')) hd.classList.toggle('solid', scrollY > 40 || BVI);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -106,32 +104,45 @@ export function closeSheets() {
   last?.focus?.({ preventScroll: true });
 }
 
-/* 8 — короткая заставка: фасад из логотипа рисуется линиями (~1,2 с) и улетает на место логотипа в шапке.
+/* Заставка: контур здания рисуется линиями, на тех же координатах проявляется
+   исходное здание заказчика, затем снизу появляется название. Без перемещения логотипа.
+   Один PNG разделён на две области только для последовательного появления.
    Раз за сессию; ?skip — без неё. */
 export function intro() {
   let seen = null; try { seen = sessionStorage.getItem('kt-intro'); } catch {}
   if (CALM || seen || new URLSearchParams(location.search).has('skip')) return Promise.resolve();
   try { sessionStorage.setItem('kt-intro', '1'); } catch {}
-  const logo = $('.hd__logo'); logo.style.opacity = 0;
+  const cut = 350, sx = 846 / 1280, sy = 268 / 404, tx = 394 - 39 * sx, ty = 79;
   const box = document.createElement('div'); box.className = 'intro2'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<svg viewBox="0 0 ${FACADE.w} ${FACADE.h}"><g>${FACADE.d.map(d => `<path d="${d}" pathLength="1"/>`).join('')}</g><image href="/img/logo-cream.png" width="${FACADE.w}" height="${FACADE.h}" opacity="0"/></svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${FACADE.w} ${FACADE.h}" role="img" aria-label="Канский драматический театр">
+    <defs>
+      <clipPath id="intro-building"><rect x="0" y="0" width="${FACADE.w}" height="${cut}"/></clipPath>
+      <clipPath id="intro-title"><rect x="0" y="${cut}" width="${FACADE.w}" height="${FACADE.h - cut}"/></clipPath>
+    </defs>
+    <g class="intro2__lines" transform="translate(${tx} ${ty}) scale(${sx} ${sy})">${FACADE.d.map(d => `<path d="${d}" pathLength="1"/>`).join('')}</g>
+    <g clip-path="url(#intro-building)"><image class="intro2__building" href="/img/logo-cream.png" width="${FACADE.w}" height="${FACADE.h}" opacity="0"/></g>
+    <g clip-path="url(#intro-title)"><image class="intro2__title" href="/img/logo-cream.png" width="${FACADE.w}" height="${FACADE.h}" opacity="0"/></g>
+  </svg>`;
   document.body.appendChild(box); H.style.overflow = 'hidden';
-  const svg = $('svg', box), paths = $$('path', box), img = $('image', box);
+  document.dispatchEvent(new CustomEvent('intro', { detail: true }));
+  const paths = $$('.intro2__lines path', box), building = $('.intro2__building', box), title = $('.intro2__title', box);
   gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 });
   return new Promise(res => {
-    let fin = false;
-    const done = () => { if (fin) return; fin = true; gsap.killTweensOf([svg, box, img, ...paths]); logo.style.opacity = ''; box.remove(); H.style.overflow = ''; res(); };
-    setTimeout(done, 2500); // страховка: заставка никогда не держит афишу дольше 2,5 с
-    const fly = () => {
-      const a = svg.getBoundingClientRect(), b = logo.getBoundingClientRect();
-      gsap.timeline({ onComplete: done })
-        .to(svg, { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), scale: b.width / a.width, duration: .8, ease: 'expo.inOut' }, 0)
-        .to(box, { backgroundColor: 'rgba(11,12,10,0)', duration: .6, ease: 'power1.out' }, .25);
+    let fin = false, tl;
+    const done = () => {
+      if (fin) return; fin = true; tl?.kill();
+      gsap.killTweensOf([box, building, title, ...paths]);
+      box.remove(); H.style.overflow = '';
+      document.dispatchEvent(new CustomEvent('intro', { detail: false }));
+      res();
     };
-    gsap.timeline({ onComplete: fly })
-      .to(paths, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut', stagger: { amount: .3 } })
-      .to(img, { attr: { opacity: 1 }, duration: .35 }, .75)
-      .to(paths, { opacity: 0, duration: .3 }, .85);
+    setTimeout(done, 3200);
+    tl = gsap.timeline({ onComplete: done })
+      .to(paths, { strokeDashoffset: 0, duration: .9, stagger: { each: .0018, from: 'start' }, ease: 'power2.out' })
+      .to(building, { opacity: 1, duration: .28, ease: 'power1.out' }, '-=.12')
+      .to(paths, { opacity: 0, duration: .22 }, '<')
+      .to(title, { opacity: 1, duration: .28, ease: 'power1.out' }, '+=.02')
+      .to(box, { opacity: 0, duration: .4, ease: 'power2.inOut' }, '+=.45');
     box.addEventListener('click', done);
   });
 }

@@ -30,6 +30,26 @@
 .rp__soon{margin:22px 0 0;color:var(--mute)}.rp__soon a{color:var(--ink);border-bottom:1px solid var(--acc)}
 @media (max-width:860px){.rp{grid-template-columns:1fr}.rp--r .rp__ph{order:0}.rp__ph{aspect-ratio:16/11}}
 
+/* Материалы спектаклей: тизеры, фотографии, составы и предупреждения */
+.rp__empty{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(22px,4vw,48px);background:var(--bg3)}
+.rp__empty span{font:500 .72rem/1.4 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.rp__empty b{max-width:14em;font:400 clamp(1.8rem,3.6vw,3.2rem)/1.04 var(--s);overflow-wrap:anywhere}
+.rp__pk{display:inline-flex;align-self:flex-start;margin:14px 0 0;padding:5px 10px;border-radius:999px;background:rgba(122,90,168,.3);color:#D9C8F2;font-size:.78rem}
+.rp__premiere{margin:16px 0 0;color:var(--mute);font-size:.88rem}
+.rp__details{margin-top:12px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.rp__details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:500 .92rem var(--t);color:var(--ink)}
+.rp__details summary::marker{color:var(--acc)}
+.rp__details ul{margin:0 0 18px;padding-left:1.2em;color:rgba(241,234,221,.85)}
+.rp__details li{margin:6px 0}
+.rp__gallery>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 0 16px}
+.rp__gallery a{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--bg2)}
+.rp__gallery img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease)}
+.rp__gallery a:hover img{transform:scale(1.04)}
+.rp__teaser video{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:12px;background:#000}
+.rp__notice{margin:20px 0 0;padding:16px 18px;border-radius:12px;background:var(--bg2);color:rgba(241,234,221,.85);font-size:.85rem}
+.rp__notice b{display:block;margin-bottom:5px;color:var(--acc2)}
+@media (max-width:560px){.rp__gallery>div{grid-template-columns:repeat(2,1fr)}}
+
 /* ===== О театре ===== */
 .th{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .th__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -128,3 +148,29 @@
 @media (max-width:860px){
   .y12__pine{height:min(170vw,900px);right:-30%;transform:translateY(calc(var(--g,0) * 32%))}
 }
+
+
+/* ===== Работа с молодёжью ===== */
+.youth__tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:6px;border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--hair)}
+.youth__tabs button{flex:1 1 220px;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:transparent;color:var(--mute);font:500 .95rem var(--t);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.youth__tabs button:hover{color:var(--ink);background:var(--bg3)}
+.youth__tabs button[aria-selected="true"]{background:var(--acc);color:#04140A;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.youth__tabs button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.youth section[hidden]{display:none!important}
+.youth section{padding-top:28px}
+.youth__eyebrow{margin:0 0 10px!important;color:var(--acc2)!important;font:500 .76rem var(--t);letter-spacing:.12em;text-transform:uppercase}
+.youth h2 i{color:var(--acc2)}
+.youth h3{margin:28px 0 10px;font:400 1.35rem var(--s)}
+.youth__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.youth__facts>div{padding:20px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--hair)}
+.youth__facts b{display:block;font:400 clamp(2.2rem,5vw,3.4rem)/1 var(--s);color:var(--acc2)}
+.youth__facts span{display:block;margin-top:8px;color:var(--mute);font-size:.88rem}
+.youth__contact{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:24px 0;padding:22px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--hair)}
+.youth__contact span{color:var(--mute)}
+.youth__contact a{min-height:32px;color:var(--ink);border-bottom:1px solid var(--acc)}
+.youth__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.youth__actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+.docs__pages{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px}
+.docs__pages a{display:inline-grid;place-items:center;min-width:28px;min-height:36px}
+@media (max-width:560px){.youth__tabs{flex-direction:column}.youth__tabs button{flex-basis:auto}.youth__facts{grid-template-columns:1fr}.youth__actions{flex-direction:column}.youth__actions .btn{width:100%}.docs li{flex-wrap:wrap}.docs__pages{justify-content:flex-start;width:100%}}
+@media (prefers-reduced-motion:reduce){.youth__tabs button{transition:none}}

@@ -1,5 +1,6 @@
 // v12 — главная «Афиша прежде всего»: первый экран = ближайшие спектакли, лента дат, карточки, покупка листом.
 import { people } from '../data/people.js';
+import { artistUrl } from '../data/people-util.js';
 import gsap from 'gsap';
 import { $, $$, CALM, initChrome, intro } from './chrome.js';
 import { initBuy, EV as ev, M, MS, W, WS, pic, picS, srcset, time } from './buy.js';
@@ -84,7 +85,7 @@ render(false);
 /* ===== люди театра: точка лица (доли ширины/высоты фото) — лицо в центре круга ===== */
 const FACE = {2:[0.46,0.34],3:[0.43,0.43],9:[0.48,0.42],11:[0.49,0.36],13:[0.5,0.36],14:[0.5,0.42],15:[0.5,0.37],16:[0.48,0.36],20:[0.52,0.36],21:[0.56,0.39],22:[0.5,0.36],25:[0.56,0.41],30:[0.52,0.34],32:[0.5,0.36],33:[0.55,0.36],34:[0.52,0.41],35:[0.5,0.36],36:[0.43,0.41],37:[0.55,0.37],38:[0.51,0.37],39:[0.52,0.34],40:[0.5,0.38],45:[0.5,0.37]};
 const sur = p => p.name.split(' ').slice(-1)[0];
-$('[data-people]').innerHTML = [...people].sort((a, b) => sur(a).localeCompare(sur(b), 'ru')).map(p => `<figure class="pp" role="listitem"><div class="pp__ph" style="--x:${(FACE[p.f]||[.5,.37])[0]};--y:${(FACE[p.f]||[.5,.37])[1]}"><img src="/img/w/people/${p.f}.webp" alt="${p.name}" loading="lazy"></div><figcaption><strong>${p.name}</strong></figcaption></figure>`).join('');
+$('[data-people]').innerHTML = [...people].sort((a, b) => sur(a).localeCompare(sur(b), 'ru')).map(p => `<a class="pp" role="listitem" href="${artistUrl(p)}"><div class="pp__ph" style="--x:${(FACE[p.f]||[.5,.37])[0]};--y:${(FACE[p.f]||[.5,.37])[1]}"><img src="/img/w/people/${p.f}.webp" alt="${p.name}" loading="lazy"></div><strong>${p.name}</strong></a>`).join('');
 
 /* ленты: перетаскивание мышью на компьютере */
 $$('[data-drag]').forEach(s => { let x0 = 0, l0 = 0, down = false, moved = false;
