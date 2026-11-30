@@ -354,7 +354,13 @@ html.bvi-wb body,html.bvi-wb .card,html.bvi-wb .tile,html.bvi-wb .ft,html.bvi-wb
 /* подталкивание */
 .strip.nudge>*{animation:nudge 1.6s var(--ease)}
 @keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-70px)}65%{transform:translateX(-70px)}}
-@media (max-width:600px){.kf,.kf--w{width:76vw;height:auto;aspect-ratio:3/4}.pp{width:38vw}}
+@media (max-width:600px){
+  .kadry .strip{gap:var(--g);-webkit-mask-image:none;mask-image:none}
+  .kadry .strip:not(.at-start):not(.at-end){-webkit-mask-image:none;mask-image:none}
+  .kadry .strip.nudge>*{animation:none}
+  .kadry .kf,.kadry .kf--w{width:100%;height:auto;aspect-ratio:3/4;scroll-snap-align:start}
+  .pp{width:38vw}
+}
 
 /* ===== плитки «Ещё» с картинками ===== */
 :root .tiles{grid-template-columns:1.5fr 1fr 1fr 1fr}
@@ -495,11 +501,13 @@ html.bvi-wb body,html.bvi-wb .card,html.bvi-wb .tile,html.bvi-wb .ft,html.bvi-wb
 
 @media(max-width:600px){.hd__ib{display:grid;width:40px;height:40px}.hd__r{gap:6px}.hd__buy{padding:0 16px}}
 
+.hero.hero--featured .hero__t{font-size:clamp(2.75rem,6.4vw,5.6rem)}
 /* Телефон: шапка уступает место контенту, а заголовок не закрывает фото. */
 @media(max-width:600px){
   .hd{transition:transform .24s var(--ease),background .25s,box-shadow .25s}
   .hd.up{transform:translateY(-100%);pointer-events:none}
   :root .hero__t{font-size:clamp(2.25rem,9vw,3.2rem);line-height:.94;letter-spacing:-.028em}
+  :root .hero.hero--featured .hero__t{font-size:clamp(1.9rem,7.7vw,2.5rem);line-height:1}
   .hero__m{margin-top:16px}
   .hero__acts{margin-top:20px}
 }

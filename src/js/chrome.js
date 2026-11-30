@@ -80,8 +80,10 @@ export function initChrome({ overHero = false } = {}) {
     const y = scrollY;
     if (!header.classList.contains('fixed-solid')) header.classList.toggle('solid', y > 40 || BVI);
     const hideAfter = matchMedia('(max-width:600px)').matches ? 80 : innerHeight;
-    header.classList.toggle('up', y > hideAfter && y > lastY + 4 && !$('.sheet.open'));
-    if (y < lastY - 4) header.classList.remove('up');
+    const delta = y - lastY;
+    if (y <= hideAfter || $('.sheet.open')) header.classList.remove('up');
+    else if (delta > 4) header.classList.add('up');
+    else if (delta < -4) header.classList.remove('up');
     lastY = y;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -129,9 +131,9 @@ export function closeSheets() {
 /* Заставка: контур остаётся на месте, поверх него проявляется исходное здание,
    затем снизу появляется название из того же PNG заказчика. Без полёта и второго логотипа. */
 export function intro() {
-  let seen = null; try { seen = sessionStorage.getItem('kt-intro'); } catch {}
-  if (CALM || seen || new URLSearchParams(location.search).has('skip')) return Promise.resolve();
-  try { sessionStorage.setItem('kt-intro', '1'); } catch {}
+  let internalReturn = false;
+  try { internalReturn = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
+  if (CALM || internalReturn || new URLSearchParams(location.search).has('skip')) return Promise.resolve();
   const cut = 350, sx = 846 / 1280, sy = 268 / 404, tx = 394 - 39 * sx, ty = 79;
   const box = document.createElement('div'); box.className = 'intro2'; box.setAttribute('aria-hidden', 'true');
   // У исходного PNG несимметричные прозрачные поля: обрезаем их, чтобы центрировался рисунок, а не холст.

@@ -10,7 +10,9 @@ initChrome({ overHero: true });
 /* ===== 1. первый экран: ближайшие спектакли, лента дат ===== */
 const DUR = 7;
 const media = $('[data-hmedia]'), ribbon = $('[data-ribbon]'), heroS = $('[data-hero]');
-const next = ev.slice(0, 8);
+const featured = ev.find(e => e.img === 'chuma');
+const next = [...(featured ? [featured] : []), ...ev.filter(e => e !== featured).slice(0, 8)];
+const nearestId = ev[0]?.id;
 ribbon.style.setProperty('--dur', DUR + 's');
 ribbon.innerHTML = next.map((e, i) => { const d = new Date(e.date); return `<button class="rb" type="button" role="tab" data-i="${i}" aria-label="${e.title}, ${d.getDate()} ${M[d.getMonth()]}">
   <span class="rb__d"><b>${d.getDate()}</b><small>${MS[d.getMonth()]} · ${WS[d.getDay()]}</small></span>
@@ -23,10 +25,11 @@ function show(i, anim = true) {
   const old = $$('img', media).slice(0, -1);
   if (anim && !CALM) gsap.fromTo(im, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.1, ease: 'expo.inOut', onComplete: () => old.forEach(n => n.remove()) });
   else old.forEach(n => n.remove());
+  heroS.classList.toggle('hero--featured', e === featured);
   const w = e.title.replace(/-/g, '‑').split(' '), cut = w.length > 2 ? Math.ceil(w.length / 2) : 1;
   $('[data-ht]').innerHTML = `<span class="ln"><span>${w.slice(0, cut).join(' ')}</span></span>${w.length > 1 ? `<span class="ln"><span><i>${w.slice(cut).join(' ')}</i></span></span>` : ''}`;
   $('[data-hm]').innerHTML = `<span class="big">${d.getDate()} ${M[d.getMonth()]}, ${W[d.getDay()]} · ${time(d)}</span><span>${e.hall}</span><span>${e.age}</span>${e.tags.includes('pk') ? '<span class="pkb">Пушкинская карта</span>' : ''}`;
-  $('[data-hk]').textContent = i === 0 ? 'Ближайший спектакль' : e.genre;
+  $('[data-hk]').textContent = e.id === nearestId ? 'Ближайший спектакль' : e === featured ? 'Спектакль сезона' : e.genre;
   const b = $('[data-hbuy]'); b.textContent = `Купить билет · от ${e.price} ₽`; b.dataset.buy = e.id;
   $$('.rb', ribbon).forEach((r, k) => { r.classList.toggle('on', k === i); r.setAttribute('aria-selected', k === i); });
   const on = $$('.rb', ribbon)[i]; if (anim) ribbon.scrollTo({ left: on.offsetLeft - ribbon.offsetLeft - parseFloat(getComputedStyle(ribbon).paddingLeft), behavior: CALM ? 'auto' : 'smooth' });
@@ -41,7 +44,7 @@ ribbon.addEventListener('click', e => { const r = e.target.closest('.rb'); if (r
 // подсказка над лентой дат: её можно листать и нажимать
 {
   const A = d => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${d ? 'M2 8h12M9 3l5 5-5 5' : 'M14 8H2M7 3L2 8l5 5'}"/></svg>`;
-  ribbon.insertAdjacentHTML('beforebegin', `<div class="rbh"><span class="rbh__t">Ближайшие даты · ${next.length} спектаклей</span><span class="rbh__s" aria-hidden="true">листайте<i>${A(1)}</i></span><button type="button" class="rbh__b" data-d="-1" aria-label="Предыдущие даты">${A(0)}</button><button type="button" class="rbh__b" data-d="1" aria-label="Следующие даты">${A(1)}</button></div>`);
+  ribbon.insertAdjacentHTML('beforebegin', `<div class="rbh"><span class="rbh__t">Скоро на сцене · ${next.length} спектаклей</span><span class="rbh__s" aria-hidden="true">листайте<i>${A(1)}</i></span><button type="button" class="rbh__b" data-d="-1" aria-label="Предыдущие даты">${A(0)}</button><button type="button" class="rbh__b" data-d="1" aria-label="Следующие даты">${A(1)}</button></div>`);
   const h = ribbon.previousElementSibling, [bp, bn] = $$('.rbh__b', h);
   h.addEventListener('click', e => { const b = e.target.closest('.rbh__b'); if (b) ribbon.scrollBy({ left: ribbon.clientWidth * .7 * +b.dataset.d, behavior: CALM ? 'auto' : 'smooth' }); });
   const upd = () => { const max = ribbon.scrollWidth - ribbon.clientWidth; ribbon.classList.toggle('at-start', ribbon.scrollLeft < 8); ribbon.classList.toggle('at-end', ribbon.scrollLeft > max - 8); bp.disabled = ribbon.scrollLeft < 8; bn.disabled = ribbon.scrollLeft > max - 8; if (ribbon.scrollLeft > 30) h.classList.add('used'); };
