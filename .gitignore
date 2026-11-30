@@ -7,3 +7,4 @@ _источники/
 .playwright-mcp/
 *.log
 _compare/
+site-bundle.zip
