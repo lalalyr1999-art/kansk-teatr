@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lalalyr1999-art.github.io/kansk-teatr/sitemap.xml
