@@ -40,3 +40,48 @@
 
 .doc-tools .chips button{max-width:100%;white-space:normal;line-height:1.25}
 @media(max-width:640px){.doc-tools .chips button{height:auto;min-height:36px;padding:8px 12px}}
+
+
+/* Категории людей театра */
+.people-tabs{display:flex;gap:6px;width:max-content;max-width:100%;margin-top:30px;padding:5px;border:1px solid var(--hair);border-radius:16px;background:var(--bg2)}
+.people-tabs button{min-height:46px;padding:10px 22px;border-radius:11px;color:var(--mute);font:500 .92rem var(--t);transition:background .2s,color .2s}
+.people-tabs button:hover{color:var(--ink)}.people-tabs button[aria-selected="true"]{background:var(--acc);color:#04140A}
+.people-section{padding:30px var(--g) clamp(60px,8vw,100px)}
+.people-section[hidden],.people-page__grid[hidden]{display:none}
+.leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1000px}
+.leader-card{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center;padding:14px;border:1px solid var(--hair);border-radius:20px;background:var(--bg2);transition:background .2s,transform .25s var(--ease)}
+.leader-card:hover{background:var(--bg3);transform:translateY(-2px)}
+.leader-card__monogram{display:grid;place-items:center;aspect-ratio:4/5;border-radius:14px;background:radial-gradient(circle at 50% 20%,#365743,var(--bg3));font:400 3rem var(--s);color:var(--acc2)}
+.leader-card small{display:block;color:var(--acc2);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.leader-card strong{display:block;margin-top:8px;font:400 1.5rem/1.12 var(--s)}
+.leader-card i{display:block;margin-top:20px;color:var(--mute);font:normal 500 .8rem var(--t)}
+.people-empty{max-width:760px;padding:28px;border:1px solid var(--hair);border-radius:20px;background:var(--bg2)}
+.people-empty h2{margin:0;font:400 2rem var(--s)}.people-empty p{color:var(--mute);line-height:1.7}.people-empty .btn{margin-top:10px}
+.leader-page{max-width:1240px;margin:0 auto;padding:calc(var(--hh) + 60px) var(--g) clamp(60px,8vw,100px)}
+.leader{display:grid;grid-template-columns:minmax(280px,4fr) minmax(0,6fr);gap:clamp(36px,7vw,90px);align-items:start}
+.leader__portrait{position:sticky;top:calc(var(--hh) + 30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;aspect-ratio:4/5;border-radius:24px;background:radial-gradient(circle at 50% 20%,#365743,var(--bg2) 65%);text-align:center}
+.leader__portrait span{font:400 clamp(5rem,10vw,8rem) var(--s);color:var(--acc2)}.leader__portrait small{max-width:180px;color:var(--mute);font-size:.75rem}
+.leader__content h1{margin:14px 0 24px;font:400 clamp(2.7rem,5.5vw,5rem)/1 var(--s);letter-spacing:-.025em}
+.leader__lead{font-size:1.08rem;line-height:1.7;color:var(--mute)}
+.leader__content section{padding:28px 0;border-top:1px solid var(--hair)}.leader__content h2{margin:0 0 18px;font:400 1.8rem var(--s)}
+.leader__content section p{color:rgba(241,234,221,.85);line-height:1.7}.leader__works{padding-left:1.2em}.leader__works li{margin:10px 0;color:rgba(241,234,221,.85)}.leader__works a{border-bottom:1px solid var(--acc)}
+.leader__source{padding-top:22px;border-top:1px solid var(--hair);color:var(--mute);font-size:.84rem}.leader__source a{color:var(--acc2)}
+@media(max-width:850px){.leadership-grid{grid-template-columns:1fr}.leader{grid-template-columns:1fr}.leader__portrait{position:static;aspect-ratio:16/9}.leader__portrait span{font-size:5rem}}
+@media(max-width:560px){.people-tabs{width:100%;flex-direction:column}.people-tabs button{width:100%}.leader-card{grid-template-columns:100px 1fr;gap:16px}.leader-card strong{font-size:1.25rem}.leader__portrait{aspect-ratio:4/3}}
+
+
+/* Заголовок программы — явная внешняя ссылка */
+.topic-title-link{display:inline-flex;align-items:baseline;gap:.22em;color:var(--acc2);border-bottom:2px solid currentColor;text-decoration:none;transition:color .2s,border-color .2s}
+.topic-title-link span{font:500 .42em var(--t);color:var(--acc2)}
+.topic-title-link:hover{color:var(--ink);border-color:var(--ink)}
+.topic-title-link:focus-visible{outline:3px solid var(--acc);outline-offset:8px;border-radius:4px}
+
+/* Три темы о билетах разделены по назначению, без повторения инструкций. */
+.ticket-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:30px 0 38px}
+.ticket-guide a{display:flex;flex-direction:column;gap:7px;min-height:112px;padding:16px;border:1px solid var(--hair);border-radius:14px;background:var(--bg2);transition:border-color .2s,background .2s}
+.ticket-guide a:hover{border-color:var(--acc);background:var(--bg3)}
+.ticket-guide a.on{border-color:var(--acc);background:rgba(111,191,139,.09)}
+.ticket-guide b{font:500 .95rem var(--t);color:var(--acc2)}
+.ticket-guide span{font-size:.78rem;line-height:1.45;color:var(--mute)}
+.news-card time{display:inline-flex;width:max-content;margin-bottom:7px;padding:4px 8px;border-radius:6px;background:var(--acc);color:#07130c;font-weight:650;line-height:1.2}
+@media(max-width:650px){.ticket-guide{grid-template-columns:1fr}.ticket-guide a{min-height:0}}

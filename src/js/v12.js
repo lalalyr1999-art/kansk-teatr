@@ -1,6 +1,6 @@
 // v12 — главная «Афиша прежде всего»: первый экран = ближайшие спектакли, лента дат, карточки, покупка листом.
 import { people } from '../data/people.js';
-import { artistUrl } from '../data/people-util.js';
+import { artistUrl, portraitSrc, portraitSrcset } from '../data/people-util.js';
 import gsap from 'gsap';
 import { $, $$, CALM, initChrome, intro } from './chrome.js';
 import { initBuy, EV as ev, M, MS, W, WS, pic, picS, srcset, time } from './buy.js';
@@ -71,8 +71,8 @@ mBox.innerHTML = months.map(m => `<button type="button" role="tab" data-m="${m}"
 const card = e => { const d = new Date(e.date), pk = e.tags.includes('pk'), pr = e.tags.includes('premiere');
   return `<article class="card"><button class="card__ph" type="button" data-buy="${e.id}" aria-label="Билеты: ${e.title}, ${d.getDate()} ${M[d.getMonth()]}"><img src="${picS(e.hero || e.img)}" srcset="${srcset(e.hero || e.img)}" sizes="(max-width:700px) 100vw, 34vw" alt="" loading="lazy">
     <span class="card__date"><b>${d.getDate()}</b><span>${MS[d.getMonth()]}<small>${W[d.getDay()]}, ${time(d)}</small></span></span><span class="card__age">${e.age}</span></button>
-    <div class="card__b">${pk || pr ? `<div class="card__tags">${pr ? '<span class="tag tag--p">Премьера</span>' : ''}${pk ? '<span class="tag tag--pk">Пушкинская карта</span>' : ''}</div>` : ''}
-    <h3>${e.title}</h3><p class="card__m">${e.author} · ${e.genre}<br>${e.hall} · ${e.dur}</p>
+    <div class="card__b"><div class="card__tags">${pr ? '<span class="tag tag--p">Премьера</span>' : ''}${pk ? '<span class="tag tag--pk">Пушкинская карта</span>' : ''}</div>
+    <h3><a href="/show.html?title=${encodeURIComponent(e.title)}">${e.title}</a></h3><p class="card__m">${e.author} · ${e.genre}<br>${e.hall} · ${e.dur}</p>
     <div class="card__f"><span class="card__pr"><small>от</small> ${e.price} ₽</span><button class="btn btn--buy btn--s" type="button" data-buy="${e.id}">Купить</button></div></div></article>`; };
 function render(anim = true) {
   $$('button', mBox).forEach(b => { b.classList.toggle('on', b.dataset.m === mon); b.setAttribute('aria-selected', b.dataset.m === mon); });
@@ -88,7 +88,7 @@ render(false);
 /* ===== люди театра: точка лица (доли ширины/высоты фото) — лицо в центре круга ===== */
 const FACE = {2:[0.46,0.34],3:[0.43,0.43],9:[0.48,0.42],11:[0.49,0.36],13:[0.5,0.36],14:[0.5,0.42],15:[0.5,0.37],16:[0.48,0.36],20:[0.52,0.36],21:[0.56,0.39],22:[0.5,0.36],25:[0.56,0.41],30:[0.52,0.34],32:[0.5,0.36],33:[0.55,0.36],34:[0.52,0.41],35:[0.5,0.36],36:[0.43,0.41],37:[0.55,0.37],38:[0.51,0.37],39:[0.52,0.34],40:[0.5,0.38],45:[0.5,0.37]};
 const sur = p => p.name.split(' ').slice(-1)[0];
-$('[data-people]').innerHTML = [...people].sort((a, b) => sur(a).localeCompare(sur(b), 'ru')).map(p => `<a class="pp" role="listitem" href="${artistUrl(p)}"><div class="pp__ph" style="--x:${(FACE[p.f]||[.5,.37])[0]};--y:${(FACE[p.f]||[.5,.37])[1]}"><img src="/img/w/people/${p.f}.webp" alt="${p.name}" loading="lazy"></div><strong>${p.name}</strong></a>`).join('');
+$('[data-people]').innerHTML = [...people].sort((a, b) => sur(a).localeCompare(sur(b), 'ru')).map(p => `<a class="pp" role="listitem" href="${artistUrl(p)}"><div class="pp__ph" style="--x:${(FACE[p.f]||[.5,.37])[0]};--y:${(FACE[p.f]||[.5,.37])[1]}"><img src="${portraitSrc(p)}" srcset="${portraitSrcset(p)}" sizes="(max-width:600px) 30vw, 180px" alt="${p.name}" loading="lazy"></div><strong>${p.name}</strong></a>`).join('');
 
 /* ленты: перетаскивание мышью на компьютере */
 $$('[data-drag]').forEach(s => { let x0 = 0, l0 = 0, down = false, moved = false;

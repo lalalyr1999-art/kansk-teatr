@@ -49,7 +49,7 @@ const FOOTER = () => `
     <div class="ft__c"><h4>Адрес</h4><p>г. Канск, ул. 40 лет Октября, 31, стр. 1<br>рядом с сосновым бором</p><a class="ft__lk" href="/info.html?topic=contacts">Контакты и как добраться →</a></div>
     <div class="ft__c"><h4>Приёмная</h4><a class="ft__big" href="tel:+73916120379">8 (39161) 2-03-79</a><p><a href="mailto:teatrkansk@yandex.ru">teatrkansk@yandex.ru</a></p></div>
   </div>
-  <div class="ft__soc"><a href="https://vk.ru/dramteatrkansk" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/kanskdrama" target="_blank" rel="noopener">Telegram</a><a href="https://ok.ru/kanskdrama" target="_blank" rel="noopener">Одноклассники</a><a href="https://max.ru/id2450002851_gos" target="_blank" rel="noopener">MAX</a></div>
+  <div class="ft__soc"><a href="https://vk.ru/dramteatrkansk" target="_blank" rel="noopener">ВКонтакте</a><a href="https://ok.ru/kanskdrama" target="_blank" rel="noopener">Одноклассники</a><a href="https://max.ru/id2450002851_gos" target="_blank" rel="noopener">MAX</a></div>
   <nav class="ft__gov" aria-label="Официальные сервисы">
     <a href="https://www.culture.ru/" target="_blank" rel="noopener" aria-label="Культура.РФ"><img src="/img/gov/culture-rf.jpg" alt="Культура.РФ" loading="lazy"></a>
     <a href="https://cultura24.ru/" target="_blank" rel="noopener" aria-label="Культура24.РФ"><img src="/img/gov/cultura24.jpg" alt="Культура24.РФ" loading="lazy"></a>

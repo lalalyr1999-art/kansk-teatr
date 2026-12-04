@@ -174,3 +174,79 @@
 .docs__pages a{display:inline-grid;place-items:center;min-width:28px;min-height:36px}
 @media (max-width:560px){.youth__tabs{flex-direction:column}.youth__tabs button{flex-basis:auto}.youth__facts{grid-template-columns:1fr}.youth__actions{flex-direction:column}.youth__actions .btn{width:100%}.docs li{flex-wrap:wrap}.docs__pages{justify-content:flex-start;width:100%}}
 @media (prefers-reduced-motion:reduce){.youth__tabs button{transition:none}}
+
+
+/* ===== Компактный репертуар и отдельная страница спектакля ===== */
+.rep{max-width:1240px;margin:0 auto;gap:12px;padding-top:12px}
+.rp{grid-template-columns:220px minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:center;padding:12px;border:1px solid var(--hair);border-radius:20px;background:var(--bg2);color:inherit;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.rp:hover{background:var(--bg3);border-color:rgba(241,234,221,.25);transform:translateY(-2px)}
+.rp__ph{align-self:center;width:100%;height:auto;min-width:0;aspect-ratio:4/3;border-radius:13px}
+.rp__tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:8px 0}
+.rp__k{margin-bottom:7px;font-size:.7rem}
+.rp__t{font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.08}
+.rp__m{margin-top:9px;line-height:1.45}
+.rp__pk{margin-top:9px;padding:3px 8px;font-size:.7rem}
+.rp__go{align-self:center;padding:20px 12px;color:var(--acc2);font-size:.88rem;white-space:nowrap}
+.rp__next{left:9px;bottom:9px;padding:5px 9px;font-size:.72rem}
+.rp__empty{padding:14px;gap:12px}
+.rp__empty span{font-size:.55rem}
+.rp__empty b{font-size:1.05rem;line-height:1.05}
+@media(max-width:700px){
+  .rep{padding-left:16px;padding-right:16px}
+  .rp{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px;padding:9px;border-radius:16px}
+  .rp__ph{align-self:center;width:112px;height:112px;aspect-ratio:1;border-radius:11px}
+  .rp__go{display:none}.rp__tx{padding:3px 0}.rp__k{font-size:.6rem;letter-spacing:.08em}
+  .rp__t{font-size:1.25rem}.rp__m{margin-top:6px;font-size:.75rem;display:block;overflow:visible}
+  .rp__pk{font-size:.6rem}.rp__next{font-size:.62rem}.rp__empty{padding:9px}.rp__empty b{font-size:.75rem}.rp__empty span{font-size:.43rem}
+}
+.show__hero{position:relative;min-height:min(74svh,760px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:var(--bg2)}
+.show__hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.show__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,8,.45),rgba(7,11,8,.08) 35%,var(--bg) 100%)}
+.show__head{width:100%;max-width:1240px;margin:0 auto;padding:calc(var(--hh) + 60px) var(--g) clamp(38px,6vw,70px)}
+.show__back{display:inline-block;margin-bottom:36px;color:rgba(241,234,221,.85);font-size:.9rem}
+.show__head h1{max-width:1050px;margin:0;font:400 clamp(2.8rem,7.2vw,6.6rem)/.98 var(--s);letter-spacing:-.035em;text-wrap:balance}
+.show__meta{max-width:850px;margin:18px 0 0;color:rgba(241,234,221,.82);font-size:clamp(.95rem,1.5vw,1.1rem)}
+.show__poster{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:10vw;background:radial-gradient(circle at 70% 20%,#284b35,var(--bg2) 58%)}
+.show__poster span{font:500 .75rem var(--t);letter-spacing:.15em;text-transform:uppercase;color:var(--acc2)}
+.show__poster b{max-width:12em;font:400 clamp(3rem,8vw,7rem)/1 var(--s);opacity:.2;overflow-wrap:anywhere}
+.show__body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(40px,7vw,96px);max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--g) clamp(60px,8vw,100px)}
+.show__main{min-width:0}.show__section{padding:32px 0;border-top:1px solid var(--hair)}
+.show__section:first-child{padding-top:0;border-top:0}
+.show__section h2,.show__tickets h2{margin:0 0 20px;font:400 clamp(1.65rem,3vw,2.25rem)/1.1 var(--s)}
+.show__lead{margin:0;color:rgba(241,234,221,.9);font-size:1.04rem;line-height:1.75}
+.show__premiere{margin:20px 0 0;color:var(--mute);font-size:.88rem}
+.show__notice{margin:24px 0 0;padding:16px 18px;border-radius:12px;background:var(--bg2);color:rgba(241,234,221,.85);font-size:.85rem}
+.show__notice b{display:block;margin-bottom:5px;color:var(--acc2)}
+.show__aside{align-self:start;position:sticky;top:calc(var(--hh) + 24px)}
+.show__facts{padding:22px;border:1px solid var(--hair);border-radius:18px;background:var(--bg2)}
+.show__facts p{display:flex;justify-content:space-between;gap:18px;margin:0;padding:11px 0;border-bottom:1px solid var(--hair);font-size:.84rem}
+.show__facts p:last-child{border-bottom:0}.show__facts span{color:var(--mute)}.show__facts b{text-align:right;font-weight:500}
+.show__facts .show__pk{display:block;color:#D9C8F2;line-height:1.5}
+.show__tickets{margin-top:26px}.show__tickets h2{font-size:1.6rem}
+.show__dates{display:grid;gap:8px}.show__dates .dt{width:100%}
+.show__soon{color:var(--mute);font-size:.88rem}.show__soon a{border-bottom:1px solid var(--acc)}
+.show__credits,.show__cast{list-style:none;margin:0;padding:0}
+.show__credits li{padding:12px 0;border-bottom:1px solid var(--hair);color:rgba(241,234,221,.85)}
+.show__cast li{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.show__cast li>span{color:var(--mute)}.show__cast li>div{color:rgba(241,234,221,.9)}
+.show__cast a{color:var(--ink);border-bottom:1px solid rgba(111,191,139,.5);transition:color .2s,border-color .2s}
+.show__cast a:hover{color:var(--acc2);border-color:var(--acc2)}
+.show__gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.show__gallery a{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.show__gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}.show__gallery a:hover img{transform:scale(1.04)}
+.show__video{display:block;width:100%;height:auto;border-radius:16px;background:#000}
+.show__bottom{display:flex;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto;padding:26px var(--g) 60px;border-top:1px solid var(--hair);color:var(--acc2)}
+.show-missing{min-height:70svh;padding:calc(var(--hh) + 80px) var(--g) 80px}.show-missing p{margin:28px 0;color:var(--mute)}
+@media(max-width:860px){.show__body{grid-template-columns:1fr}.show__aside{position:static;grid-row:1}.show__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.show__facts p{display:block;padding:0;border:0}.show__facts b{display:block;margin-top:4px;text-align:left}.show__facts .show__pk{grid-column:1/-1}.show__tickets{margin-top:20px}.show__dates{display:flex;overflow-x:auto;padding-bottom:6px}.show__dates .dt{flex:none;width:auto}}
+@media(max-width:560px){.show__hero{min-height:66svh}.show__head{padding-bottom:32px}.show__back{margin-bottom:24px}.show__head h1{font-size:clamp(2.35rem,12vw,4rem)}.show__body{padding-top:22px}.show__facts{grid-template-columns:1fr 1fr;padding:16px}.show__gallery{grid-template-columns:repeat(2,1fr)}.show__cast li{grid-template-columns:1fr;gap:5px}.show__bottom{font-size:.85rem}}
+
+
+/* Широкая страница работы с молодёжью и места для общих фотографий */
+.youth.doc--one{grid-template-columns:minmax(0,1200px);width:100%;max-width:1240px;margin:0 auto}
+.youth__layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+.youth__content{min-width:0}.youth__photo{position:sticky;top:calc(var(--hh) + 24px);margin:0}
+.youth__placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/5;padding:30px;border:1px dashed rgba(149,214,171,.45);border-radius:22px;background:linear-gradient(135deg,rgba(111,191,139,.08),var(--bg2));text-align:center}
+.youth__placeholder::before{content:"+";display:grid;place-items:center;width:64px;height:64px;margin-bottom:12px;border:1px solid var(--hair);border-radius:50%;font:400 2rem var(--s);color:var(--acc2)}
+.youth__placeholder span{font:400 1.55rem/1.15 var(--s)}.youth__placeholder small{color:var(--mute);font-size:.8rem}
+.youth__photo figcaption{margin-top:12px;color:var(--mute);font-size:.8rem;text-align:center}
+@media(max-width:900px){.youth__layout{grid-template-columns:1fr}.youth__photo{position:static}.youth__placeholder{aspect-ratio:16/10}}

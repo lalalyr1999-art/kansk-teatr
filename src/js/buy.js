@@ -1,7 +1,6 @@
 // Демонстрация выбора сеанса и мест. Подключение оплаты потребует API Quick Tickets.
 import { events } from '../data/events.js';
-import gsap from 'gsap';
-import { $, $$, CALM, openSheet } from './chrome.js';
+import { $, $$, openSheet } from './chrome.js';
 
 export const M = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 export const MS = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
@@ -55,28 +54,12 @@ export function initBuy({ onPick } = {}) {
     update(); onPick?.(event);
   };
 
-  const morph = source => {
-    if (CALM || !source) return;
-    const from = source.getBoundingClientRect(); if (!from.width) return;
-    const panel = $('.sheet__p', buy);
-    panel.style.transition = 'none'; buy.classList.add('open');
-    const to = image.getBoundingClientRect();
-    buy.classList.remove('open'); void panel.offsetWidth; panel.style.transition = '';
-    const clone = document.createElement('img'); clone.src = source.currentSrc || source.src; clone.className = 'morph';
-    const radius = getComputedStyle(source.closest('.card__ph, .kf, .hero__media, .rp__ph') || source).borderRadius;
-    Object.assign(clone.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', borderRadius: radius });
-    document.body.appendChild(clone); image.style.opacity = 0;
-    setTimeout(() => { if (!clone.isConnected) return; gsap.killTweensOf(clone); image.style.opacity = ''; clone.remove(); }, 900);
-    gsap.to(clone, { left: to.left, top: to.top, width: to.width, height: to.height, borderRadius: getComputedStyle(image).borderRadius, duration: .6, ease: 'expo.inOut', onComplete: () => { image.style.opacity = ''; gsap.to(clone, { opacity: 0, duration: .2, onComplete: () => clone.remove() }); } });
-  };
-
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-buy]'); if (!button) return;
     event.preventDefault();
     const selectedEvent = byId(button.dataset.buy); if (!selectedEvent) return;
     fill(selectedEvent);
-    const source = button.closest('.card, .rp')?.querySelector('img') || (button.closest('[data-hero]') ? $('[data-hmedia] img:last-child') : null);
-    morph(source); openSheet(buy);
+    openSheet(buy);
   });
   $('[data-bsess]').addEventListener('click', event => {
     const button = event.target.closest('[data-s]');

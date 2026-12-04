@@ -152,4 +152,12 @@ const registry = [
   { title: 'Морозная (местами не очень) сказка', kind: 'Детям', author: 'А. Тюжина, И. Витренко', genre: 'сказка', age: '6+' }
 ];
 
-export const shows = registry.map(show => ({ ...show, ...detailed[show.title] }));
+const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+export const showSlug = title => title.toLowerCase().replace(/[а-яё]/g, char => TR[char] ?? char).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const showUrl = show => `/show.html?s=${showSlug(show.title)}`;
+const hallFor = show => {
+  if (show.kind === 'Читакли') return 'Кафе «Coffee Time»';
+  if (show.title === 'Я снова здесь…' || (show.kind === 'Мероприятия' && /экскурс/i.test(show.genre))) return 'Помещения театра';
+  return show.hall || 'Основная сцена';
+};
+export const shows = registry.map(show => ({ ...show, ...detailed[show.title] })).map(show => ({ ...show, hall: hallFor(show) }));

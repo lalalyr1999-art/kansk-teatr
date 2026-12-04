@@ -12,8 +12,10 @@ export default defineConfig(() => ({
       input: {
         main: resolve('index.html'),
         spektakli: resolve('spektakli.html'),
+        show: resolve('show.html'),
         artisty: resolve('artisty.html'),
         artist: resolve('artist.html'),
+        leader: resolve('leader.html'),
         teatr: resolve('teatr.html'),
         zritelyam: resolve('zritelyam.html'),
         molodezh: resolve('molodezh.html'),
