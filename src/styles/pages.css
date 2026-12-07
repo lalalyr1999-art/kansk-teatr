@@ -200,6 +200,7 @@
   .rp__pk{font-size:.6rem}.rp__next{font-size:.62rem}.rp__empty{padding:9px}.rp__empty b{font-size:.75rem}.rp__empty span{font-size:.43rem}
 }
 .show__hero{position:relative;min-height:min(74svh,760px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:var(--bg2)}
+.show__hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .show__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,8,.45),rgba(7,11,8,.08) 35%,var(--bg) 100%)}
 .show__head{width:100%;max-width:1240px;margin:0 auto;padding:calc(var(--hh) + 60px) var(--g) clamp(38px,6vw,70px)}
 .show__back{display:inline-block;margin-bottom:36px;color:rgba(241,234,221,.85);font-size:.9rem}
@@ -208,15 +209,6 @@
 .show__poster{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:10vw;background:radial-gradient(circle at 70% 20%,#284b35,var(--bg2) 58%)}
 .show__poster span{font:500 .75rem var(--t);letter-spacing:.15em;text-transform:uppercase;color:var(--acc2)}
 .show__poster b{max-width:12em;font:400 clamp(3rem,8vw,7rem)/1 var(--s);opacity:.2;overflow-wrap:anywhere}
-/* Фотография показывается целиком, а текст не накладывается на лица актёров. */
-.show__hero--photo{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(360px,.85fr);align-items:stretch;padding-top:var(--hh)}
-.show__media{position:relative;z-index:0;display:grid;place-items:center;min-width:0;min-height:560px;overflow:hidden;isolation:isolate;background:#0b100d}
-.show__media::before{content:"";position:absolute;inset:-32px;z-index:-1;background:var(--show-image) 50% 50%/cover no-repeat;filter:blur(28px) brightness(.34);transform:scale(1.12)}
-.show__media>img{position:relative;width:100%;height:100%;max-height:calc(min(74svh,760px) - var(--hh));object-fit:contain;object-position:50% 50%}
-.show__hero--photo .show__shade{display:none}
-.show__hero--photo .show__head{align-self:end;width:auto;max-width:none;margin:0;padding:64px clamp(28px,4vw,64px) clamp(38px,6vw,70px)}
-.show__hero--photo .show__head h1{font-size:clamp(2.6rem,4.7vw,5.2rem)}
-.show__hero--photo .show__back{margin-bottom:32px}
 .show__body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(40px,7vw,96px);max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--g) clamp(60px,8vw,100px)}
 .show__main{min-width:0}.show__section{padding:32px 0;border-top:1px solid var(--hair)}
 .show__section:first-child{padding-top:0;border-top:0}
@@ -245,8 +237,8 @@
 .show__video{display:block;width:100%;height:auto;border-radius:16px;background:#000}
 .show__bottom{display:flex;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto;padding:26px var(--g) 60px;border-top:1px solid var(--hair);color:var(--acc2)}
 .show-missing{min-height:70svh;padding:calc(var(--hh) + 80px) var(--g) 80px}.show-missing p{margin:28px 0;color:var(--mute)}
-@media(max-width:860px){.show__hero--photo{grid-template-columns:1fr;min-height:0}.show__media{min-height:0;aspect-ratio:16/10}.show__media>img{max-height:none}.show__hero--photo .show__head{padding:28px var(--g) 36px}.show__hero--photo .show__head h1{font-size:clamp(2.5rem,7vw,4.2rem)}.show__body{grid-template-columns:1fr}.show__aside{position:static;grid-row:1}.show__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.show__facts p{display:block;padding:0;border:0}.show__facts b{display:block;margin-top:4px;text-align:left}.show__facts .show__pk{grid-column:1/-1}.show__tickets{margin-top:20px}.show__dates{display:flex;overflow-x:auto;padding-bottom:6px}.show__dates .dt{flex:none;width:auto}}
-@media(max-width:560px){.show__hero:not(.show__hero--photo){min-height:66svh}.show__head{padding-bottom:32px}.show__back{margin-bottom:24px}.show__head h1{font-size:clamp(2.35rem,12vw,4rem)}.show__hero--photo .show__head{padding:24px var(--g) 34px}.show__hero--photo .show__head h1{font-size:clamp(2.25rem,10.5vw,3.5rem)}.show__body{padding-top:22px}.show__facts{grid-template-columns:1fr 1fr;padding:16px}.show__gallery{grid-template-columns:repeat(2,1fr)}.show__cast li{grid-template-columns:1fr;gap:5px}.show__bottom{font-size:.85rem}}
+@media(max-width:860px){.show__body{grid-template-columns:1fr}.show__aside{position:static;grid-row:1}.show__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.show__facts p{display:block;padding:0;border:0}.show__facts b{display:block;margin-top:4px;text-align:left}.show__facts .show__pk{grid-column:1/-1}.show__tickets{margin-top:20px}.show__dates{display:flex;overflow-x:auto;padding-bottom:6px}.show__dates .dt{flex:none;width:auto}}
+@media(max-width:560px){.show__hero{min-height:66svh}.show__head{padding-bottom:32px}.show__back{margin-bottom:24px}.show__head h1{font-size:clamp(2.35rem,12vw,4rem)}.show__body{padding-top:22px}.show__facts{grid-template-columns:1fr 1fr;padding:16px}.show__gallery{grid-template-columns:repeat(2,1fr)}.show__cast li{grid-template-columns:1fr;gap:5px}.show__bottom{font-size:.85rem}}
 
 
 /* Широкая страница работы с молодёжью и места для общих фотографий */

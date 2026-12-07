@@ -26,7 +26,7 @@ if (!show) {
   };
   const kindNames = { 'Детям': 'Детям и семьям', 'Взрослым': 'Вечерний репертуар', 'Мероприятия': 'Мероприятия', 'Читакли': 'Читакли' };
   const hero = imageName
-    ? `<div class="show__media" style="--show-image:url('${picS(imageName)}')"><img src="${picS(imageName)}" srcset="${srcset(imageName)}" sizes="(max-width: 860px) 100vw, 65vw" alt="Сцена из спектакля «${escape(show.title)}»"></div>`
+    ? `<img src="${show.heroImg || picS(imageName)}"${show.heroImg ? '' : ` srcset="${srcset(imageName)}" sizes="100vw"`} alt="Сцена из спектакля «${escape(show.title)}»"${show.heroPosition ? ` style="object-position:${show.heroPosition}"` : ''}>`
     : `<div class="show__poster"><span>Канский драматический театр</span><b>${escape(show.title)}</b></div>`;
   const gallery = show.photos ? `<section class="show__section" aria-labelledby="show-photos"><h2 id="show-photos">Фотографии</h2><div class="show__gallery">${Array.from({ length: show.photos }, (_, i) => {
     const n = String(i + 1).padStart(3, '0');
@@ -47,7 +47,7 @@ if (!show) {
   document.title = `${show.title} — Канский драматический театр`;
   $('meta[name="description"]').content = `${show.title}. ${show.author}. Описание, артисты и ближайшие даты в Канском драматическом театре.`;
   root.innerHTML = `<article class="show">
-    <header class="show__hero${imageName ? ' show__hero--photo' : ''}">${hero}<div class="show__shade"></div><div class="show__head"><a class="show__back" href="/spektakli.html">← Весь репертуар</a><p class="ph__k">${kindNames[show.kind] || show.kind}</p><h1>${escape(show.title)}</h1><p class="show__meta">${escape([show.author, show.genre].filter(Boolean).join(' · '))}</p></div></header>
+    <header class="show__hero">${hero}<div class="show__shade"></div><div class="show__head"><a class="show__back" href="/spektakli.html">← Весь репертуар</a><p class="ph__k">${kindNames[show.kind] || show.kind}</p><h1>${escape(show.title)}</h1><p class="show__meta">${escape([show.author, show.genre].filter(Boolean).join(' · '))}</p></div></header>
     <div class="show__body">
       <div class="show__main">
         <section class="show__section show__description" id="show-description"><h2>О спектакле</h2><p class="show__lead">${escape(description)}</p>${show.premiere ? `<p class="show__premiere">${escape(show.premiere)}</p>` : ''}${show.notice ? `<p class="show__notice"><b>Внимание!</b>${escape(show.notice)}</p>` : ''}</section>
