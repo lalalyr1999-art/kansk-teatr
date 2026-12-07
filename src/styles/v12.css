@@ -518,4 +518,7 @@ html.bvi-wb body,html.bvi-wb .card,html.bvi-wb .tile,html.bvi-wb .ft,html.bvi-wb
 /* Качественные портреты: без искажения пропорций и с запасом над головой. */
 .pp__ph img{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 20%;transform-origin:50% 30%}
 .card h3 a{background-image:linear-gradient(transparent calc(100% - 1px),rgba(111,191,139,.45) 1px);background-repeat:no-repeat;background-size:0 100%;transition:color .2s,background-size .35s var(--ease)}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:3;border-radius:22px}
 .card h3 a:hover{color:var(--acc2);background-size:100% 100%}
+.card .card__f .btn--buy{position:relative;z-index:4}
+.card:focus-within{box-shadow:inset 0 0 0 2px var(--acc),0 30px 60px -30px rgba(0,0,0,.9)}

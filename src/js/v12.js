@@ -69,8 +69,8 @@ let mon = months[0], flt = 'all';
 const mBox = $('[data-months]'), cards = $('[data-cards]');
 mBox.innerHTML = months.map(m => `<button type="button" role="tab" data-m="${m}">${MN[+m.slice(5) - 1]}</button>`).join('');
 const card = e => { const d = new Date(e.date), pk = e.tags.includes('pk'), pr = e.tags.includes('premiere');
-  return `<article class="card"><button class="card__ph" type="button" data-buy="${e.id}" aria-label="Билеты: ${e.title}, ${d.getDate()} ${M[d.getMonth()]}"><img src="${picS(e.hero || e.img)}" srcset="${srcset(e.hero || e.img)}" sizes="(max-width:700px) 100vw, 34vw" alt="" loading="lazy">
-    <span class="card__date"><b>${d.getDate()}</b><span>${MS[d.getMonth()]}<small>${W[d.getDay()]}, ${time(d)}</small></span></span><span class="card__age">${e.age}</span></button>
+  return `<article class="card"><div class="card__ph"><img src="${picS(e.hero || e.img)}" srcset="${srcset(e.hero || e.img)}" sizes="(max-width:700px) 100vw, 34vw" alt="" loading="lazy">
+    <span class="card__date"><b>${d.getDate()}</b><span>${MS[d.getMonth()]}<small>${W[d.getDay()]}, ${time(d)}</small></span></span><span class="card__age">${e.age}</span></div>
     <div class="card__b"><div class="card__tags">${pr ? '<span class="tag tag--p">Премьера</span>' : ''}${pk ? '<span class="tag tag--pk">Пушкинская карта</span>' : ''}</div>
     <h3><a href="/show.html?title=${encodeURIComponent(e.title)}">${e.title}</a></h3><p class="card__m">${e.author} · ${e.genre}<br>${e.hall} · ${e.dur}</p>
     <div class="card__f"><span class="card__pr"><small>от</small> ${e.price} ₽</span><button class="btn btn--buy btn--s" type="button" data-buy="${e.id}">Купить</button></div></div></article>`; };
