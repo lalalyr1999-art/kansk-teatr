@@ -1,0 +1,1 @@
+const a=Date.parse("2027-04-05T00:00:00+07:00");function n(t=Date.now()){const o=Math.max(0,Math.floor((a-t)/1e3));return{days:Math.floor(o/86400),hours:Math.floor(o%86400/3600),minutes:Math.floor(o%3600/60)}}export{n as a};
