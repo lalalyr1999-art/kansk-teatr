@@ -35,7 +35,7 @@ const HEADER = () => `
   <div class="sheet__bg" data-close></div>
   <div class="sheet__p" role="dialog" aria-modal="true" aria-label="Меню">
     <button class="x" type="button" data-close aria-label="Закрыть меню"></button>
-    <nav class="mn"><a href="${local('/#afisha')}" data-close>Афиша и билеты</a><a href="/spektakli.html">Спектакли</a><a href="/artisty.html">Люди театра</a><a href="/teatr.html">О театре · 120 лет</a><a href="/zritelyam.html">Зрителям</a><a href="/molodezh.html">Работа с молодёжью</a><a href="/news.html">Новости</a><a href="/info.html?topic=contacts">Контакты</a></nav>
+    <nav class="mn"><a href="${local('/#afisha')}" data-close>Афиша и билеты</a><a href="/spektakli.html">Спектакли</a><a href="/artisty.html">Люди театра</a><a href="/teatr.html">О театре и история</a><a href="/zritelyam.html">Зрителям</a><a href="/molodezh.html">Работа с молодёжью</a><a href="/news.html">Новости</a><a href="/info.html?topic=contacts">Контакты</a></nav>
     <p class="mn__gov"><a href="/info.html?topic=svo">Бесплатное посещение спектаклей участниками СВО и их семьями →</a></p>
     <a class="btn btn--buy" href="tel:+73916122774">Касса: 8 (39161) 2-27-74</a>
   </div>
@@ -51,10 +51,9 @@ const FOOTER = () => `
   </div>
   <div class="ft__soc"><a href="https://vk.ru/dramteatrkansk" target="_blank" rel="noopener">ВКонтакте</a><a href="https://ok.ru/kanskdrama" target="_blank" rel="noopener">Одноклассники</a><a href="https://max.ru/id2450002851_gos" target="_blank" rel="noopener">MAX</a></div>
   <nav class="ft__gov" aria-label="Официальные сервисы">
-    <a href="https://www.culture.ru/" target="_blank" rel="noopener" aria-label="Культура.РФ"><img src="/img/gov/culture-rf.jpg" alt="Культура.РФ" loading="lazy"></a>
-    <a href="https://cultura24.ru/" target="_blank" rel="noopener" aria-label="Культура24.РФ"><img src="/img/gov/cultura24.jpg" alt="Культура24.РФ" loading="lazy"></a>
-    <a class="ft__gov-text" href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener"><b>Решаем вместе</b><span>Госуслуги</span></a>
-    <a href="https://bus.gov.ru/pub/info-card/104552" target="_blank" rel="noopener" aria-label="Независимая оценка качества на bus.gov.ru"><img src="/img/gov/bus.jpg" alt="Независимая оценка качества" loading="lazy"></a>
+    <a href="https://www.culture.ru/" target="_blank" rel="noopener"><img src="/img/gov/culture-rf.jpg" alt="" loading="lazy"><span>Культура.РФ</span></a>
+    <a href="https://cultura24.ru/" target="_blank" rel="noopener"><img src="/img/gov/cultura24.jpg" alt="" loading="lazy"><span>Культура24.РФ</span></a>
+    <a href="https://bus.gov.ru/pub/info-card/104552" target="_blank" rel="noopener"><img src="/img/gov/bus.jpg" alt="" loading="lazy"><span>Независимая оценка качества</span></a>
   </nav>
   <div class="ft__links">
     <nav aria-label="Зрителям"><a href="/info.html?topic=buy">Как купить билет</a><a href="/info.html?topic=return">Возврат билетов</a><a href="/info.html?topic=rules">Правила посещения</a><a href="/info.html?topic=abonementy">Абонементы</a><a href="/info.html?topic=pushkin">Пушкинская карта</a><a href="/info.html?topic=svo">Участникам СВО и семьям</a><a href="/info.html?topic=access">Доступная среда</a></nav>
@@ -65,7 +64,6 @@ const FOOTER = () => `
   <div class="ft__b">
     <span>© 1907–2026 КГБУК «Канский драматический театр». Учредитель — министерство культуры Красноярского края. Возрастная маркировка указана в афише.</span>
     <span><a href="/privacy.html">Персональные данные</a> · <a href="/info.html?topic=cookie">Cookie</a></span>
-    <span class="ft__cmp">В макете афиши даты, цены и доступность мест демонстрационные. Оплата будет подключена после интеграции Quick Tickets.</span>
   </div>
 </footer>`;
 

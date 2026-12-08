@@ -2,7 +2,7 @@ import { shows, showSlug } from '../data/shows.js';
 import { people } from '../data/people.js';
 import { artistUrl } from '../data/people-util.js';
 import { $, initChrome } from './chrome.js';
-import { initBuy, EV, MS, WS, pic, picS, srcset, time } from './buy.js';
+import { EV, MS, WS, pic, picS, srcset, time } from './buy.js';
 
 initChrome();
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -38,24 +38,24 @@ if (!show) {
     const [role, actors] = item.split(/\s+—\s+(.+)/).slice(0, 2);
     return `<li><span>${escape(role || '')}</span><div>${linkPeople(actors || item)}</div></li>`;
   }).join('')}</ul></section>` : '';
-  const description = show.text || first?.lead || 'Полное описание этого спектакля будет добавлено театром.';
+  const description = show.text || first?.lead || '';
+  const hasMaterials = Boolean(description || credits || cast || gallery || teaser);
   const datesHtml = dates.length ? `<div class="show__dates">${dates.map(event => {
     const date = new Date(event.date);
-    return `<button type="button" class="dt" data-buy="${event.id}"><b>${date.getDate()} ${MS[date.getMonth()]}</b><span>${WS[date.getDay()]}, ${time(date)}</span><small>от ${event.price} ₽</small></button>`;
+    return `<a class="dt" href="tel:+73916122774" aria-label="Купить в кассе: ${escape(show.title)}, ${date.getDate()} ${MS[date.getMonth()]}, ${time(date)}"><b>${date.getDate()} ${MS[date.getMonth()]}</b><span>${WS[date.getDay()]}, ${time(date)}</span><small>Купить в кассе · от ${event.price} ₽</small></a>`;
   }).join('')}</div>` : '<p class="show__soon">Новые даты появятся в афише. <a href="tel:+73916122774">Уточнить в кассе</a></p>';
 
   document.title = `${show.title} — Канский драматический театр`;
   $('meta[name="description"]').content = `${show.title}. ${show.author}. Описание, артисты и ближайшие даты в Канском драматическом театре.`;
-  root.innerHTML = `<article class="show">
+  root.innerHTML = `<article class="show${hasMaterials ? '' : ' show--no-materials'}">
     <header class="show__hero">${hero}<div class="show__shade"></div><div class="show__head"><a class="show__back" href="/spektakli.html">← Весь репертуар</a><p class="ph__k">${kindNames[show.kind] || show.kind}</p><h1>${escape(show.title)}</h1><p class="show__meta">${escape([show.author, show.genre].filter(Boolean).join(' · '))}</p></div></header>
     <div class="show__body">
-      <div class="show__main">
-        <section class="show__section show__description" id="show-description"><h2>О спектакле</h2><p class="show__lead">${escape(description)}</p>${show.premiere ? `<p class="show__premiere">${escape(show.premiere)}</p>` : ''}${show.notice ? `<p class="show__notice"><b>Внимание!</b>${escape(show.notice)}</p>` : ''}</section>
+      <div class="show__main" id="show-content">
+        ${description ? `<section class="show__section show__description" id="show-description"><h2>О спектакле</h2><p class="show__lead">${escape(description)}</p>${show.premiere ? `<p class="show__premiere">${escape(show.premiere)}</p>` : ''}${show.notice ? `<p class="show__notice"><b>Внимание!</b>${escape(show.notice)}</p>` : ''}</section>` : ''}
         ${credits}${cast}${gallery}${teaser}
       </div>
       <aside class="show__aside"><div class="show__facts"><p><span>Возраст</span><b>${escape(show.age)}</b></p><p><span>Сцена</span><b>${escape(show.hall)}</b></p>${show.dur || first?.dur ? `<p><span>Продолжительность</span><b>${escape(show.dur || first.dur)}</b></p>` : ''}${show.pk ? '<p class="show__pk">Участник программы<br>«Пушкинская карта»</p>' : ''}</div><section class="show__tickets"><h2>Ближайшие даты</h2>${datesHtml}</section></aside>
     </div>
     <nav class="show__bottom"><a href="/spektakli.html">← Все спектакли</a><a href="/#afisha">Афиша и билеты →</a></nav>
   </article>`;
-  initBuy();
 }

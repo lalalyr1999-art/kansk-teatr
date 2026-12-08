@@ -40,9 +40,10 @@
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__in">
     <p class="hero__k"><span class="dot"></span><span data-hk>Ближайший спектакль</span></p>
-    <h1 class="hero__t" data-ht></h1>
+    <h1 class="hero__site">Канский драматический театр</h1>
+    <h2 class="hero__t" data-ht></h2>
     <p class="hero__m" data-hm></p>
-    <div class="hero__acts"><button class="btn btn--buy" type="button" data-hbuy>Купить билет</button><a class="btn btn--line" href="#afisha">Вся афиша</a></div>
+    <div class="hero__acts"><a class="btn btn--buy" data-hbuy href="tel:+73916122774">Купить в кассе</a><a class="btn btn--line" href="#afisha">Вся афиша</a></div>
   </div>
   <div class="ribbon" data-ribbon role="tablist" aria-label="Даты спектаклей"></div>
 </section>
@@ -51,7 +52,7 @@
   <div class="af__head"><h2 class="h2" id="af-h">Афиша</h2><div class="af__months" data-months role="tablist" aria-label="Месяц"></div></div>
   <div class="chips" data-chips role="group" aria-label="Фильтр"><button type="button" data-f="all" class="on">Все</button><button type="button" data-f="kids">Детям</button><button type="button" data-f="adult">Взрослым</button><button type="button" data-f="premiere">Премьеры</button><button type="button" data-f="pk">Пушкинская карта</button></div>
   <div class="cards" data-cards></div>
-  <p class="af__note">Выбор мест доступен в макете. Для покупки действующих билетов позвоните в кассу: <a href="tel:+73916122774">8 (39161) 2-27-74</a>.</p>
+  <p class="af__note">Билеты можно приобрести в кассе театра: <a href="tel:+73916122774">8 (39161) 2-27-74</a>.</p>
 </section>
 
 <section class="kadry" id="kadry" aria-labelledby="kd-h">
@@ -78,13 +79,9 @@
     <a class="tile tile--gift" href="/info.html?topic=abonementy"><span class="tile__vis gfan gfan--2" aria-hidden="true"><span class="gc gc--fam"><img src="/img/logo-cream-s.png" alt=""><small>Абонемент</small><b>Семейный</b><em>Канский драматический театр · 120-й сезон</em></span><span class="gc gc--sil"><img src="/img/logo-ink.png" alt=""><small>Абонемент</small><b>Серебряный</b><em>Канский драматический театр · 120-й сезон</em></span></span><span class="tile__t">Абонементы сезона</span><span class="tile__d">Семейный — сказки сезона для всей семьи. Серебряный — для старшего поколения. В кассе театра: <span style="white-space:nowrap">8 (39161) 2-27-74</span></span></a>
     <a class="tile tile--pk" href="/info.html?topic=pushkin"><span class="tile__vis pkc" aria-hidden="true"><span class="pkc__chip"></span><b>Пушкинская<br>карта</b><span class="pkc__no">2200 •••• •••• 1907</span><span class="pkc__age">14–22</span></span><span class="tile__t">Пушкинская карта</span><span class="tile__d">Для зрителей 14–22 лет: билет за счёт программы. Спектакли отмечены в афише</span></a>
     <a class="tile tile--svo" href="/info.html?topic=svo"><span class="tile__vis tkt" aria-hidden="true"><span class="tkt__l"><small>Билет</small><b>0 ₽</b></span><span class="tkt__r">вход<br>свободный</span></span><span class="tile__t">Участникам СВО и их семьям</span><span class="tile__d">Бесплатное посещение спектаклей по документам</span></a>
-    <a class="tile tile--120" href="/teatr.html"><span class="tile__vis spl" aria-hidden="true"><img src="/img/w/spil.webp" alt="" loading="lazy"><b>120</b></span><span class="tile__t">Нам 120 лет</span><span class="tile__d">До юбилея <b data-y120d>—</b> дней · история театра</span></a>
+    <a class="tile tile--120" href="/teatr.html"><span class="tile__vis spl" aria-hidden="true"><img src="/img/w/spil.webp" alt="" loading="lazy"><b>120</b></span><span class="tile__t">Скоро 120 лет</span><span class="tile__d">До юбилея <b data-y120d>—</b> дней · история театра</span></a>
   </div>
-  <div class="news"><div class="news__head"><h2 class="h3">Новости</h2><a class="sec-link" href="/news.html">Все новости →</a></div><div class="news__row">
-    <a class="nw" href="/news.html?a=novyj-glavnyj"><img src="/img/w/news1.webp" alt="" loading="lazy"><span><time datetime="2026-10-23">23 октября 2026</time>В юбилейный сезон в театр приходит новый главный режиссёр</span></a>
-    <a class="nw" href="/news.html?a=semejnye-abonementy"><img src="/img/w/news2.webp" alt="" loading="lazy"><span><time datetime="2026-10-20">20 октября 2026</time>Семейные абонементы: сказки сезона для всей семьи</span></a>
-    <a class="nw" href="/news.html?a=120-sezon"><img src="/img/w/news3.webp" alt="" loading="lazy"><span><time datetime="2026-10-07">7 октября 2026</time>Театр открывает 120-й сезон</span></a>
-  </div></div>
+  <div class="news"><div class="news__head"><h2 class="h3">Новости</h2><a class="sec-link" href="/news.html">Все новости →</a></div><div class="news__row" data-news></div></div>
 </section>
 </main>
 <div data-chrome-ft></div>

@@ -5,7 +5,7 @@ initChrome();
 const categories = ['Все', ...new Set(documents.map(doc => doc.category))];
 let category = 0;
 let query = '';
-$('[data-doc-cats]').innerHTML = categories.map((name, index) => `<button type="button" data-cat="${index}"${index === 0 ? ' class="on"' : ''}>${name === 'Нормативные правовые акты регулирующие порядок оказания гос. услуги' ? 'Нормативные акты' : name}</button>`).join('');
+$('[data-doc-cats]').innerHTML = categories.map((name, index) => `<button type="button" data-cat="${index}"${index === 0 ? ' class="on"' : ''}>${name === 'Нормативные правовые акты, регулирующие порядок оказания государственной услуги' ? 'Нормативные акты' : name}</button>`).join('');
 
 function render() {
   const selected = categories[category];

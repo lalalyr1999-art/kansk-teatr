@@ -55,3 +55,13 @@
 /* Связь роли и страницы спектакля */
 .ar__roles b a{border-bottom:1px solid rgba(111,191,139,.45);transition:color .2s,border-color .2s}
 .ar__roles b a:hover{color:var(--acc2);border-color:var(--acc2)}
+
+/* Длинные названия и роли переносятся целиком, без налезания друг на друга. */
+.ar__roles,.ar__roles ul,.ar__roles li,.ar__roles b,.ar__roles span{min-width:0}
+.ar__roles li{flex-wrap:nowrap;align-items:baseline}
+.ar__roles b{flex:1 1 55%;overflow-wrap:anywhere}
+.ar__roles span{flex:0 1 42%;max-width:42%;text-align:right;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:860px){
+  .ar__roles li{flex-direction:column;align-items:flex-start;gap:5px}
+  .ar__roles b,.ar__roles span{width:100%;max-width:100%;flex:0 1 auto;text-align:left}
+}

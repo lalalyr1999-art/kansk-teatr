@@ -3,7 +3,7 @@ import { shows, showUrl } from '../data/shows.js';
 import { FACE } from '../data/face.js';
 import { slug, artistUrl, portraitSrc, portraitSrcset } from '../data/people-util.js';
 import { $, initChrome } from './chrome.js';
-import { initBuy, EV, MS, WS, picS, time } from './buy.js';
+import { EV, MS, WS, picS, time } from './buy.js';
 
 initChrome();
 try {
@@ -67,9 +67,8 @@ $('#arn-h').textContent = 'Ближайшие спектакли с участи
 $('[data-anext]').innerHTML = mine.length ? mine.map(event => {
   const date = new Date(event.date);
   const currentShow = shows.find(show => show.title === event.title);
-  return `<article class="arx"><img src="${picS(event.img)}" alt="" loading="lazy"><span class="arx__d"><b>${date.getDate()} ${MS[date.getMonth()]}</b> ${WS[date.getDay()]}, ${time(date)}</span><a class="arx__t" href="${showUrl(currentShow)}">${escape(event.title)}</a><button class="arx__b" type="button" data-buy="${event.id}">Выбрать места · от ${event.price} ₽</button></article>`;
-}).join('') : '<div class="ar__empty"><p>В текущей демонстрационной афише нет подтверждённых дат с участием этого артиста.</p><a class="btn btn--line" href="/#afisha">Смотреть всю афишу</a></div>';
-initBuy();
+  return `<article class="arx"><img src="${picS(event.img)}" alt="" loading="lazy"><span class="arx__d"><b>${date.getDate()} ${MS[date.getMonth()]}</b> ${WS[date.getDay()]}, ${time(date)}</span><a class="arx__t" href="${showUrl(currentShow)}">${escape(event.title)}</a><a class="arx__b" href="tel:+73916122774">Купить в кассе · от ${event.price} ₽</a></article>`;
+}).join('') : '<div class="ar__empty"><p>В текущей афише нет дат с участием этого артиста.</p><a class="btn btn--line" href="/#afisha">Смотреть всю афишу</a></div>';
 
 const previous = sorted[(index - 1 + sorted.length) % sorted.length];
 const next = sorted[(index + 1) % sorted.length];

@@ -1,5 +1,7 @@
 // v12 — главная «Афиша прежде всего»: первый экран = ближайшие спектакли, лента дат, карточки, покупка листом.
 import { people } from '../data/people.js';
+import { NEWS } from '../data/content.js';
+import { anniversaryCountdown } from '../data/anniversary.js';
 import { artistUrl, portraitSrc, portraitSrcset } from '../data/people-util.js';
 import gsap from 'gsap';
 import { $, $$, CALM, initChrome, intro } from './chrome.js';
@@ -30,7 +32,7 @@ function show(i, anim = true) {
   $('[data-ht]').innerHTML = `<span class="ln"><span>${w.slice(0, cut).join(' ')}</span></span>${w.length > 1 ? `<span class="ln"><span><i>${w.slice(cut).join(' ')}</i></span></span>` : ''}`;
   $('[data-hm]').innerHTML = `<span class="big">${d.getDate()} ${M[d.getMonth()]}, ${W[d.getDay()]} · ${time(d)}</span><span>${e.hall}</span><span>${e.age}</span>${e.tags.includes('pk') ? '<span class="pkb">Пушкинская карта</span>' : ''}`;
   $('[data-hk]').textContent = e.id === nearestId ? 'Ближайший спектакль' : e === featured ? 'Спектакль сезона' : e.genre;
-  const b = $('[data-hbuy]'); b.textContent = `Купить билет · от ${e.price} ₽`; b.dataset.buy = e.id;
+  const b = $('[data-hbuy]'); b.textContent = 'Купить в кассе'; b.href = 'tel:+73916122774'; b.setAttribute('aria-label', `Купить в кассе билет на спектакль «${e.title}»`);
   $$('.rb', ribbon).forEach((r, k) => { r.classList.toggle('on', k === i); r.setAttribute('aria-selected', k === i); });
   const on = $$('.rb', ribbon)[i]; if (anim) ribbon.scrollTo({ left: on.offsetLeft - ribbon.offsetLeft - parseFloat(getComputedStyle(ribbon).paddingLeft), behavior: CALM ? 'auto' : 'smooth' });
   if (anim && !CALM) {
@@ -69,11 +71,11 @@ let mon = months[0], flt = 'all';
 const mBox = $('[data-months]'), cards = $('[data-cards]');
 mBox.innerHTML = months.map(m => `<button type="button" role="tab" data-m="${m}">${MN[+m.slice(5) - 1]}</button>`).join('');
 const card = e => { const d = new Date(e.date), pk = e.tags.includes('pk'), pr = e.tags.includes('premiere');
-  return `<article class="card"><div class="card__ph"><img src="${picS(e.hero || e.img)}" srcset="${srcset(e.hero || e.img)}" sizes="(max-width:700px) 100vw, 34vw" alt="" loading="lazy">
+  return `<article class="card"><div class="card__ph"><img src="${picS(e.hero || e.img)}" srcset="${srcset(e.hero || e.img)}" sizes="(max-width:700px) 100vw, 34vw" alt="Сцена из спектакля «${e.title}»" loading="lazy">
     <span class="card__date"><b>${d.getDate()}</b><span>${MS[d.getMonth()]}<small>${W[d.getDay()]}, ${time(d)}</small></span></span><span class="card__age">${e.age}</span></div>
     <div class="card__b"><div class="card__tags">${pr ? '<span class="tag tag--p">Премьера</span>' : ''}${pk ? '<span class="tag tag--pk">Пушкинская карта</span>' : ''}</div>
     <h3><a href="./show.html?title=${encodeURIComponent(e.title)}">${e.title}</a></h3><p class="card__m">${e.author} · ${e.genre}<br>${e.hall} · ${e.dur}</p>
-    <div class="card__f"><span class="card__pr"><small>от</small> ${e.price} ₽</span><button class="btn btn--buy btn--s" type="button" data-buy="${e.id}">Купить</button></div></div></article>`; };
+    <div class="card__f"><span class="card__pr"><small>от</small> ${e.price} ₽</span><a class="btn btn--buy btn--s" href="tel:+73916122774" aria-label="Купить в кассе: ${e.title}, ${d.getDate()} ${M[d.getMonth()]}, ${time(d)}">Купить в кассе</a></div></div></article>`; };
 function render(anim = true) {
   $$('button', mBox).forEach(b => { b.classList.toggle('on', b.dataset.m === mon); b.setAttribute('aria-selected', b.dataset.m === mon); });
   $$('button', $('[data-chips]')).forEach(b => b.classList.toggle('on', b.dataset.f === flt));
@@ -121,7 +123,10 @@ $$('[data-drag]').forEach(s => {
 });
 
 /* 120: дни до юбилея */
-$('[data-y120d]').textContent = Math.max(0, Math.ceil((Date.parse('2027-04-05T00:00:00+07:00') - Date.now()) / 864e5));
+$('[data-y120d]').textContent = anniversaryCountdown().days;
+
+// На главной и в статьях используется один источник заголовков новостей.
+$('[data-news]').innerHTML = NEWS.map(item => `<a class="nw" href="/news.html?a=${item.slug}"><img src="${item.image}" alt="" loading="lazy"><span><time>${item.date}</time>${item.title}</span></a>`).join('');
 
 /* появление блоков */
 if (!CALM) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { gsap.to(x.target, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });

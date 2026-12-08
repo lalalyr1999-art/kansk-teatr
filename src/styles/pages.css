@@ -250,3 +250,9 @@
 .youth__placeholder span{font:400 1.55rem/1.15 var(--s)}.youth__placeholder small{color:var(--mute);font-size:.8rem}
 .youth__photo figcaption{margin-top:12px;color:var(--mute);font-size:.8rem;text-align:center}
 @media(max-width:900px){.youth__layout{grid-template-columns:1fr}.youth__photo{position:static}.youth__placeholder{aspect-ratio:16/10}}
+/* Если театр не предоставил фотографию, текст занимает спокойную читаемую колонку без пустой заглушки. */
+.youth__layout:not(:has(.youth__photo)){grid-template-columns:minmax(0,860px)}
+.youth__layout:not(:has(.youth__photo)) .youth__content{max-width:860px}
+.show--no-materials .show__body{grid-template-columns:minmax(0,420px)}
+.show--no-materials .show__main{display:none}
+.show--no-materials .show__aside{position:static;width:100%}

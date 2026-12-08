@@ -1,5 +1,6 @@
 // Страница «О театре»: спил с кольцами, отсчёт до юбилея, «найдите своё кольцо».
 import gsap from 'gsap';
+import { anniversaryCountdown } from '../data/anniversary.js';
 import { $, $$, CALM, initChrome } from './chrome.js';
 
 initChrome();
@@ -8,8 +9,8 @@ const rOf = y => R0 + (y - Y0) / (Y1 - Y0) * (R1 - R0), yOf = r => Math.round(Y0
 const ru = (n, a, b, c) => { const m = n % 10, h = n % 100; return m == 1 && h != 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 
 /* отсчёт */
-const T = Date.parse('2027-04-05T00:00:00+07:00'), p2 = n => String(n).padStart(2, '0');
-const tick = () => { const s = Math.max(0, T - Date.now()) / 1000; $('[data-cd="d"]').textContent = Math.floor(s / 86400); $('[data-cd="h"]').textContent = p2(Math.floor(s % 86400 / 3600)); $('[data-cd="m"]').textContent = p2(Math.floor(s % 3600 / 60)); };
+const p2 = n => String(n).padStart(2, '0');
+const tick = () => { const countdown = anniversaryCountdown(); $('[data-cd="d"]').textContent = countdown.days; $('[data-cd="h"]').textContent = p2(countdown.hours); $('[data-cd="m"]').textContent = p2(countdown.minutes); };
 tick(); setInterval(tick, 15000);
 
 /* своё кольцо: по году или наведением на спил */
