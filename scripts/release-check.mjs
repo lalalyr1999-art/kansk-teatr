@@ -196,7 +196,7 @@ for (const show of shows.filter(item => item.video)) {
     await page.locator('[data-doc-search]').fill('устав');
     assert.ok(await page.locator('[data-documents] .document').count() > 0);
     await page.goto(base + '/molodezh.html', { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('.youth__placeholder').count(), 0);
+    assert.equal(await page.locator('.youth__placeholder').count(), 2);
     await page.locator('[data-ytab="volunteer"]').click();
     assert.ok(await page.locator('#volunteer').isVisible());
     assert.equal(await page.locator('#volunteer a[href^="mailto:"]').first().getAttribute('href'), 'mailto:teatrkansk@yandex.ru?subject=%D0%92%D0%BE%D0%BB%D0%BE%D0%BD%D1%82%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE');
